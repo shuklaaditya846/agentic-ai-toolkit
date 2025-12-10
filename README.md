@@ -1,73 +1,68 @@
-# Agentic AI Toolkit
+# Ollama FastAPI Project
 
-Agentic AI Toolkit is a powerful AI-driven application designed to autonomously perform a variety of file system operations based on user instructions. With capabilities like reading, creating, editing, renaming files and directories, it functions as a multi-tool assistant helping users automate routine tasks and manage their workspace efficiently.
+## Overview
+The Ollama FastAPI project is a backend application that integrates with the Ollama API to manage machine learning models and provide various tools for file operations and command execution. This project is built using FastAPI, allowing for easy creation of RESTful APIs.
 
 ## Features
+- Fetch all available models from the Ollama API.
+- Start specified models by name.
+- Command line tool for executing system commands.
+- File operations including reading, creating, and modifying files.
+- Ability to start applications based on the user's operating system.
+- LLM chat functionality that maintains conversation history.
 
-- Read file contents
-- Create new files with custom content
-- List files and directories in any path
-- Create directories
-- Edit existing files programmatically
-- Rename files and directories
-- Execute commands
-- Understand and perform user instructions in natural language
+## Project Structure
+```
+ollama-fastapi
+├── src
+│   ├── main.py                # Entry point for the FastAPI application
+│   ├── api
+│   │   ├── __init__.py        # API module initializer
+│   │   └── routes.py          # API routes definition
+│   ├── services
+│   │   ├── __init__.py        # Services module initializer
+│   │   └── ollama_client.py    # Ollama API interaction methods
+│   ├── tools
+│   │   ├── __init__.py        # Tools module initializer
+│   │   ├── cmd_tool.py        # Command line tool implementation
+│   │   ├── file_tools.py      # File operation methods
+│   │   ├── app_starter.py     # Application starting methods
+│   │   └── llm_chat.py        # LLM chat implementation
+│   ├── schemas
+│   │   └── models.py          # Data models and schemas
+│   ├── utils
+│   │   ├── __init__.py        # Utils module initializer
+│   │   └── os_utils.py        # OS utility functions
+│   └── config.py              # Configuration settings
+├── tests
+│   ├── test_ollama_client.py  # Unit tests for ollama_client
+│   └── test_tools.py          # Unit tests for tools
+├── requirements.txt            # Project dependencies
+├── pyproject.toml             # Project metadata and build requirements
+├── .gitignore                  # Files to ignore in version control
+└── README.md                   # Project documentation
+```
 
-## Getting Started
-
-### Prerequisites
-
-- Python 3.13 (I devloped this on python 3.13, only tested on this one)
-- Required libraries (listed in `requirements.txt`)
-
-### Installation
-
+## Installation
 1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/shuklaaditya846/agentic-ai-toolkit/
-   cd agentic-ai-toolkit
+   ```
+   git clone <repository-url>
+   cd ollama-fastapi
    ```
 
-2. Install dependencies:
-
-   ```bash
+2. Install the required dependencies:
+   ```
    pip install -r requirements.txt
    ```
 
-3. Configure your environment (**important**):
+3. Run the FastAPI application:
+   ```
+   uvicorn src.main:app --reload
+   ```
 
-   - Set API key for Mistral (**required if not using Ollama**)
-   - Adjust file permission settings (make sure you, your user profile have permission to read/write files)
-
-### Usage
-
-Run the app with:
-
-```bash
-python main.py
-```
-
-Interact with the AI by typing your commands or instructions. Examples:
-
-- "Read the content of `notes.txt`."
-- "Create a directory called `projects`."
-- "Rename file `old_name.txt` to `new_name.txt`."
-- "Edit `report.md` and add 'Conclusion section' at the end."
-
-### Example
-
-```bash
-> create directory "project_docs"
-Directory 'project_docs' created successfully.
-
-> create file "project_docs/README.md" with content "This is the project documentation."
-File 'project_docs/README.md' created.
-
-> read file "project_docs/README.md"
-This is the project documentation.
-```
+## Usage
+- Access the API documentation at `http://localhost:8000/docs` after starting the server.
+- Use the endpoints to interact with the Ollama API and utilize the available tools.
 
 ## License
-
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See the LICENSE file for more details.

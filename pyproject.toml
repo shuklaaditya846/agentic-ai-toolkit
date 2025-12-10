@@ -1,0 +1,20 @@
+[tool]
+name = "ollama-fastapi"
+version = "0.1.0"
+description = "A FastAPI application for interacting with the Ollama API and providing various tools."
+authors = ["Your Name <youremail@example.com>"]
+license = "MIT"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+fastapi = "^0.75.0"
+uvicorn = "^0.17.0"
+requests = "^2.26.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^6.2.5"
+httpx = "^0.19.0"

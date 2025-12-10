@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+pydantic
+python-multipart
+aiofiles
+pytest
+pytest-mock
+psutil
